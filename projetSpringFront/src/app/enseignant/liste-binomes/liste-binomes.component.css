@@ -1,0 +1,237 @@
+/* Base Styles */
+.container {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  color: #333;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Filter and Search Section */
+.filter-search-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.filter-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-dropdown span {
+  font-weight: 500;
+  color: #495057;
+}
+
+.dropdown select {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  background-color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dropdown select:hover {
+  border-color: #adb5bd;
+}
+
+.dropdown select:focus {
+  outline: none;
+  border-color: #4dabf7;
+  box-shadow: 0 0 0 2px rgba(77, 171, 247, 0.2);
+}
+
+.search-input {
+  position: relative;
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-input input {
+  width: 100%;
+  padding: 8px 15px 8px 35px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.search-input input:focus {
+  outline: none;
+  border-color: #4dabf7;
+  box-shadow: 0 0 0 2px rgba(77, 171, 247, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #adb5bd;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #495057;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #4dabf7;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error Alert */
+.error-alert {
+  padding: 15px;
+  background-color: #fff3bf;
+  color: #e67700;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border-left: 4px solid #ffd43b;
+}
+
+.error-alert p {
+  margin: 0;
+}
+
+/* Table Styles */
+.table-container {
+  overflow-x: auto;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.binomes-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.binomes-table thead th {
+  background-color: #f1f3f5;
+  color: #495057;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.binomes-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.binomes-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.binomes-table tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.binome-number {
+  font-weight: 500;
+  color: #4dabf7;
+}
+
+.projet-text {
+  font-weight: 500;
+}
+
+.etudiant-name {
+  color: #495057;
+}
+
+.groupe-letter {
+  text-transform: uppercase;
+  color: #868e96;
+}
+
+.filiere-name {
+  color: #5f3dc4;
+  font-weight: 500;
+}
+
+.no-results {
+  text-align: center;
+  padding: 30px;
+  color: #868e96;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filter-search-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-input {
+    min-width: 100%;
+  }
+  
+  .binomes-table thead {
+    display: none;
+  }
+  
+  .binomes-table tbody tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+  }
+  
+  .binomes-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    border-bottom: none;
+  }
+  
+  .binomes-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 500;
+    color: #868e96;
+    margin-right: 15px;
+  }
+  
+  .binome-number, .projet-text {
+    background-color: #f1f3f5;
+    font-weight: 600;
+  }
+  
+  .binome-number {
+    border-radius: 6px 6px 0 0;
+  }
+  
+  .projet-text {
+    border-radius: 0 0 6px 6px;
+  }
+}
